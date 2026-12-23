@@ -14,6 +14,7 @@ function createSeedData() {
     id: 'u-aria',
     username: 'aria_velvet',
     email: 'aria@webdrop.demo',
+    role: 'admin',
     passwordHash: demoPass,
     fullName: 'Aria Kapoor',
     bio: 'Film photography, late-night chai & velvet sunsets.',

@@ -706,6 +706,65 @@ app.post('/api/reports', requireAuth, reportLimiter, (req, res) => {
   res.status(201).json({ ok: true, message: 'Report submitted for review.' });
 });
 
+// --- Role-Based Access Control (Admin Only) ---
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Admin access required.' });
+  }
+  next();
+}
+
+app.get('/api/admin/overview', requireAuth, requireAdmin, (_req, res) => {
+  const db = loadDb();
+  res.json({
+    users: db.users.map((u) => ({
+      id: u.id,
+      username: u.username,
+      email: u.email,
+      role: u.role === 'admin' ? 'admin' : 'user',
+      country: u.country,
+      createdAt: u.createdAt
+    })),
+    reports: db.reports,
+    stats: {
+      totalUsers: db.users.length,
+      totalPosts: db.posts.length,
+      totalReports: db.reports.length,
+      totalMessages: db.messages.length
+    }
+  });
+});
+
+app.delete('/api/admin/users/:userId', requireAuth, requireAdmin, (req, res) => {
+  if (req.params.userId === req.user.id) {
+    return res.status(400).json({ error: 'Admin cannot delete own account via admin endpoint.' });
+  }
+  const db = loadDb();
+  const exists = db.users.some((u) => u.id === req.params.userId);
+  if (!exists) return res.status(404).json({ error: 'User not found.' });
+  deleteUserCascade(db, req.params.userId);
+  saveDb();
+  res.json({ ok: true });
+});
+
+app.delete('/api/admin/posts/:id', requireAuth, requireAdmin, (req, res) => {
+  const db = loadDb();
+  const before = db.posts.length;
+  db.posts = db.posts.filter((p) => p.id !== req.params.id);
+  if (db.posts.length === before) return res.status(404).json({ error: 'Post not found.' });
+  saveDb();
+  res.json({ ok: true });
+});
+
+app.delete('/api/admin/reports/:id', requireAuth, requireAdmin, (req, res) => {
+  const db = loadDb();
+  const before = db.reports.length;
+  db.reports = db.reports.filter((r) => r.id !== req.params.id);
+  if (db.reports.length === before) return res.status(404).json({ error: 'Report not found.' });
+  saveDb();
+  res.json({ ok: true });
+});
+
 // SPA fallback for direct profile URLs like /u/aria_velvet
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Not found' });
