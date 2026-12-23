@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a0307">
+  <title>WebDrop — Private Crimson Social</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="silk-backdrop" aria-hidden="true"></div>
+  <div class="silk-vignette" aria-hidden="true"></div>
+
+  <!-- Auth View -->
+  <main id="auth-view" class="auth-shell">
+    <div class="auth-card glass-card">
+      <div class="auth-brand">
+        <img src="/assets/logo.jpg" alt="WebDrop logo" class="brand-logo auth-logo">
+        <h1 class="serif-title">WebDrop</h1>
+        <p class="subtitle">Private crimson glass for close circles, encrypted chats &amp; QR connects.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab active" data-auth-mode="login" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="login-identifier">Email or Username</label>
+          <input id="login-identifier" name="identifier" type="text" class="pill-input" placeholder="aria@webdrop.demo" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-with-action">
+            <input id="login-password" name="password" type="password" class="pill-input" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" class="icon-btn pw-toggle" data-pw-toggle="login-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div id="login-error" class="form-error" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+        <div class="demo-hint">
+          <div class="demo-hint-text">
+            <span class="demo-label">Demo account</span>
+            <code>aria@webdrop.demo</code> / <code>WebDropDemo!2026</code>
+          </div>
+          <button type="button" id="fill-demo-btn" class="btn btn-ghost btn-sm">Fill</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form" autocomplete="on" novalidate hidden>
+        <div class="field">
+          <label for="reg-fullname">Full Name</label>
+          <input id="reg-fullname" name="fullName" type="text" class="pill-input" placeholder="Your name" required maxlength="60" autocomplete="name">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" name="username" type="text" class="pill-input" placeholder="your_handle" required minlength="3" maxlength="24" autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="reg-age">Age (18+)</label>
+            <input id="reg-age" name="age" type="number" class="pill-input" placeholder="22" min="18" max="120" value="22">
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" class="pill-input" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-country">Country</label>
+            <input id="reg-country" name="country" type="text" class="pill-input" placeholder="India" maxlength="50" value="India">
+          </div>
+          <div class="field">
+            <label for="reg-gender">Gender</label>
+            <select id="reg-gender" name="gender" class="pill-input">
+              <option value="Prefer not to say">Prefer not to say</option>
+              <option value="Woman">Woman</option>
+              <option value="Man">Man</option>
+              <option value="Non-binary">Non-binary</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (8+ characters)</label>
+          <div class="input-with-action">
+            <input id="reg-password" name="password" type="password" class="pill-input" placeholder="Create a strong password" required minlength="8" autocomplete="new-password">
+            <button type="button" class="icon-btn pw-toggle" data-pw-toggle="reg-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div id="register-error" class="form-error" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Main App Shell -->
+  <div id="app-view" class="app-shell" hidden>
+    <!-- Desktop Left Glass Sidebar -->
+    <aside class="sidebar glass-panel" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.jpg" alt="WebDrop" class="brand-logo sidebar-logo">
+        <div>
+          <div class="serif-brand">WebDrop</div>
+          <div class="sidebar-tagline">encrypted social</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="nav-item active" data-tab="feed">
+          <span class="nav-icon" aria-hidden="true">&#9673;</span>
+          <span>Feed</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="explore">
+          <span class="nav-icon" aria-hidden="true">&#8981;</span>
+          <span>Explore</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="qr">
+          <span class="nav-icon" aria-hidden="true">&#9635;</span>
+          <span>QR &amp; Scan</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="chats">
+          <span class="nav-icon" aria-hidden="true">&#9993;</span>
+          <span>Chats</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="social">
+          <span class="nav-icon" aria-hidden="true">&#9825;</span>
+          <span>Social</span>
+          <span id="nav-social-badge" class="nav-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="settings">
+          <span class="nav-icon" aria-hidden="true">&#9881;</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div id="sidebar-user" class="sidebar-user"></div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="mobile-header glass-panel">
+      <div class="mobile-brand">
+        <img src="/assets/logo.jpg" alt="WebDrop" class="brand-logo mobile-logo">
+        <span class="serif-brand">WebDrop</span>
+      </div>
+      <span id="mobile-user-chip" class="mobile-user-chip"></span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- FEED TAB -->
+      <section id="tab-feed" class="tab-panel active" aria-labelledby="feed-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="feed-heading" class="serif-title">Feed</h2>
+            <p class="subtitle">Quiet moments shared with your circle.</p>
+          </div>
+          <button type="button" id="refresh-feed-btn" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+
+        <form id="post-form" class="glass-card composer-card">
+          <textarea id="post-caption" class="composer-textarea" rows="2" maxlength="500" placeholder="Share a photo, thought, or evening mood..."></textarea>
+          <div id="post-image-preview-wrap" class="upload-preview" hidden>
+            <img id="post-image-preview" alt="Selected upload preview">
+            <button type="button" id="post-image-clear" class="btn btn-ghost btn-sm">Remove photo</button>
+          </div>
+          <div class="composer-actions">
+            <label class="btn btn-ghost btn-sm file-label" for="post-image-input">
+              <span>+ Photo</span>
+              <input id="post-image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            </label>
+            <span id="post-upload-status" class="muted-note"></span>
+            <button type="submit" id="post-submit-btn" class="btn btn-primary btn-sm">Drop Post</button>
+          </div>
+        </form>
+
+        <div id="feed-list" class="feed-list"></div>
+      </section>
+
+      <!-- EXPLORE / SEARCH TAB -->
+      <section id="tab-explore" class="tab-panel" aria-labelledby="explore-heading" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="explore-heading" class="serif-title">Explore</h2>
+            <p class="subtitle">Discover people across borders, moods &amp; interests.</p>
+          </div>
+        </div>
+
+        <form id="explore-form" class="glass-card filter-card">
+          <div class="filter-grid">
+            <div class="field filter-q">
+              <label for="search-q">Search</label>
+              <input id="search-q" type="search" class="pill-input" placeholder="Name, @handle, bio, interest...">
+            </div>
+            <div class="field">
+              <label for="search-country">Country</label>
+              <select id="search-country" class="pill-input">
+                <option value="all">All countries</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="search-gender">Gender</label>
+              <select id="search-gender" class="pill-input">
+                <option value="all">All</option>
+                <option value="Woman">Woman</option>
+                <option value="Man">Man</option>
+                <option value="Non-binary">Non-binary</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="field age-pair">
+              <label for="search-min-age">Age Range</label>
+              <div class="age-inputs">
+                <input id="search-min-age" type="number" class="pill-input" min="18" max="120" value="18" aria-label="Minimum age">
+                <span class="muted-sep">–</span>
+                <input id="search-max-age" type="number" class="pill-input" min="18" max="120" value="99" aria-label="Maximum age">
+              </div>
+            </div>
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="explore-reset-btn" class="btn btn-ghost btn-sm">Reset</button>
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+          </div>
+        </form>
+
+        <div id="explore-results" class="card-grid"></div>
+      </section>
+
+      <!-- QR & SCAN TAB -->
+      <section id="tab-qr" class="tab-panel" aria-labelledby="qr-heading" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="qr-heading" class="serif-title">QR &amp; Scan</h2>
+            <p class="subtitle">Instant Kakao-style profile connects.</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="glass-card qr-card">
+            <h3 class="card-heading">My Drop Code</h3>
+            <p class="muted-note">Share this code so friends can jump straight to your profile.</p>
+            <div class="qr-frame">
+              <img id="my-qr-img" alt="Your WebDrop QR code" class="qr-image">
+            </div>
+            <code id="my-qr-payload" class="qr-payload">webdrop://u/...</code>
+            <div class="btn-row">
+              <button type="button" id="qr-download-btn" class="btn btn-primary btn-sm">Download PNG</button>
+              <button type="button" id="qr-copy-btn" class="btn btn-ghost btn-sm">Copy Handle</button>
+            </div>
+          </div>
+
+          <div class="glass-card qr-scan-card">
+            <h3 class="card-heading">Scan or Lookup</h3>
+            <p class="muted-note">Use your camera QR scanner or paste a handle / <code>webdrop://u/</code> link.</p>
+
+            <div class="scanner-box">
+              <video id="qr-video" playsinline muted hidden></video>
+              <div id="scanner-placeholder" class="scanner-placeholder">
+                <span>Camera idle</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="qr-start-scan-btn" class="btn btn-primary btn-sm">Start Camera</button>
+              <button type="button" id="qr-stop-scan-btn" class="btn btn-ghost btn-sm" hidden>Stop Camera</button>
+            </div>
+            <p id="qr-scan-status" class="muted-note"></p>
+
+            <hr class="glass-divider">
+
+            <form id="qr-lookup-form" class="qr-lookup-form">
+              <label for="qr-lookup-input">Username or QR Payload</label>
+              <div class="lookup-row">
+                <input id="qr-lookup-input" type="text" class="pill-input" placeholder="webdrop://u/aria_velvet or @jihoon_seoul" required>
+                <button type="submit" class="btn btn-primary btn-sm">Open</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHATS TAB -->
+      <section id="tab-chats" class="tab-panel" aria-labelledby="chats-heading" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="chats-heading" class="serif-title">Chats</h2>
+            <p class="subtitle">Protected at rest with AES-256-GCM encryption.</p>
+          </div>
+          <span class="enc-badge">&#128274; AES-256-GCM</span>
+        </div>
+
+        <div id="chat-layout" class="chat-layout glass-card">
+          <div class="chat-sidebar">
+            <div class="chat-sidebar-head">Conversations</div>
+            <div id="chat-threads" class="chat-threads"></div>
+          </div>
+
+          <div class="chat-thread-pane">
+            <div id="chat-empty-state" class="chat-empty">
+              <div class="enc-badge">&#128274; End-to-rest Encrypted</div>
+              <p class="subtitle">Select a conversation or message someone from Explore or Social.</p>
+            </div>
+
+            <div id="chat-active" class="chat-active" hidden>
+              <div class="chat-active-head">
+                <div class="chat-peer-info">
+                  <button type="button" id="chat-back-btn" class="btn btn-ghost btn-sm mobile-only">Back</button>
+                  <div id="chat-peer-meta" class="chat-peer-meta"></div>
+                </div>
+                <div class="chat-head-actions">
+                  <span class="enc-badge enc-badge-sm">&#128274; AES-256</span>
+                  <button type="button" id="chat-delete-thread-btn" class="btn btn-danger btn-sm">Delete Thread</button>
+                </div>
+              </div>
+
+              <div id="chat-messages" class="chat-messages"></div>
+
+              <div id="chat-image-preview-wrap" class="upload-preview chat-upload-preview" hidden>
+                <img id="chat-image-preview" alt="Chat attachment preview">
+                <button type="button" id="chat-image-clear" class="btn btn-ghost btn-sm">Remove</button>
+              </div>
+
+              <div id="emoji-picker" class="emoji-picker glass-card" hidden></div>
+
+              <form id="chat-form" class="chat-composer">
+                <button type="button" id="emoji-toggle-btn" class="icon-pill-btn" aria-label="Insert emoji" title="Emoji">&#128522;</button>
+                <label class="icon-pill-btn file-label" for="chat-image-input" title="Send image">
+                  <span>&#128247;</span>
+                  <input id="chat-image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                </label>
+                <input id="chat-input" type="text" class="pill-input chat-input" maxlength="2000" placeholder="Write an encrypted message..." autocomplete="off">
+                <button type="submit" id="chat-send-btn" class="btn btn-primary btn-sm">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOCIAL TAB -->
+      <section id="tab-social" class="tab-panel" aria-labelledby="social-heading" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="social-heading" class="serif-title">Social</h2>
+            <p class="subtitle">Friends, partners (BF/GF), pending requests &amp; privacy list.</p>
+          </div>
+          <button type="button" id="refresh-social-btn" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+
+        <div id="social-content" class="social-sections"></div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="tab-settings" class="tab-panel" aria-labelledby="settings-heading" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="settings-heading" class="serif-title">Settings</h2>
+            <p class="subtitle">Shape your profile, privacy &amp; account security.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Profile Edit -->
+          <form id="profile-settings-form" class="glass-card settings-card">
+            <h3 class="card-heading">Edit Profile</h3>
+            <div class="avatar-edit-row">
+              <div id="settings-avatar-preview" class="avatar avatar-lg"></div>
+              <div>
+                <label class="btn btn-ghost btn-sm file-label" for="settings-avatar-input">
+                  <span>Upload Avatar</span>
+                  <input id="settings-avatar-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                </label>
+                <button type="button" id="settings-avatar-clear" class="btn btn-ghost btn-sm">Clear</button>
+                <p id="settings-avatar-status" class="muted-note">JPG, PNG, WEBP, or GIF up to 4 MB.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="set-fullname">Full Name</label>
+              <input id="set-fullname" type="text" class="pill-input" maxlength="60" required>
+            </div>
+            <div class="field">
+              <label for="set-bio">Bio</label>
+              <textarea id="set-bio" class="composer-textarea" rows="3" maxlength="260" placeholder="Tell your circle a little about yourself..."></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="set-age">Age</label>
+                <input id="set-age" type="number" class="pill-input" min="18" max="120">
+              </div>
+              <div class="field">
+                <label for="set-country">Country</label>
+                <input id="set-country" type="text" class="pill-input" maxlength="50">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="set-gender">Gender</label>
+                <select id="set-gender" class="pill-input">
+                  <option value="Woman">Woman</option>
+                  <option value="Man">Man</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="set-interests">Interests (comma-separated)</label>
+                <input id="set-interests" type="text" class="pill-input" placeholder="Music, Travel, Coffee">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+          </form>
+
+          <!-- Privacy + Password + Danger Zone -->
+          <div class="settings-stack">
+            <form id="privacy-settings-form" class="glass-card settings-card">
+              <h3 class="card-heading">Privacy Controls</h3>
+              <label class="toggle-row">
+                <span>
+                  <strong>Public Profile</strong>
+                  <small>Appear in international Explore search.</small>
+                </span>
+                <input id="tog-public" type="checkbox" class="toggle-switch">
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Allow Friend Requests</strong>
+                  <small>Let members send you friend invites.</small>
+                </span>
+                <input id="tog-friends" type="checkbox" class="toggle-switch">
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Allow Partner Requests</strong>
+                  <small>Allow BF/GF partner requests.</small>
+                </span>
+                <input id="tog-partners" type="checkbox" class="toggle-switch">
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Show QR Code</strong>
+                  <small>Allow others to generate your QR code.</small>
+                </span>
+                <input id="tog-qr" type="checkbox" class="toggle-switch">
+              </label>
+              <button type="submit" class="btn btn-primary btn-sm">Save Privacy</button>
+            </form>
+
+            <form id="password-settings-form" class="glass-card settings-card">
+              <h3 class="card-heading">Change Password</h3>
+              <div class="field">
+                <label for="pw-current">Current Password</label>
+                <div class="input-with-action">
+                  <input id="pw-current" type="password" class="pill-input" required autocomplete="current-password">
+                  <button type="button" class="icon-btn pw-toggle" data-pw-toggle="pw-current">Show</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pw-new">New Password (8+ chars)</label>
+                <div class="input-with-action">
+                  <input id="pw-new" type="password" class="pill-input" minlength="8" required autocomplete="new-password">
+                  <button type="button" class="icon-btn pw-toggle" data-pw-toggle="pw-new">Show</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+            </form>
+
+            <div class="glass-card settings-card danger-card">
+              <h3 class="card-heading">Session &amp; Account</h3>
+              <p class="muted-note">Logging out ends this device session. Deleting your account permanently removes your profile, posts, messages, and connections.</p>
+              <div class="btn-row">
+                <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Log Out</button>
+                <button type="button" id="delete-account-btn" class="btn btn-danger btn-sm">Delete Account</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Glass Navigation -->
+    <nav class="mobile-nav glass-panel" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav-item active" data-tab="feed">
+        <span aria-hidden="true">&#9673;</span>
+        <small>Feed</small>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="explore">
+        <span aria-hidden="true">&#8981;</span>
+        <small>Explore</small>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="qr">
+        <span aria-hidden="true">&#9635;</span>
+        <small>QR</small>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="chats">
+        <span aria-hidden="true">&#9993;</span>
+        <small>Chats</small>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="social">
+        <span aria-hidden="true">&#9825;</span>
+        <small>Social</small>
+        <span id="mobile-social-badge" class="nav-badge mobile-badge" hidden>0</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="settings">
+        <span aria-hidden="true">&#9881;</span>
+        <small>More</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="User profile" hidden>
+    <div class="modal-card glass-card profile-modal-card">
+      <button type="button" class="modal-close" data-close-modal="profile-modal" aria-label="Close profile">&times;</button>
+      <div id="profile-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="report-modal-title" hidden>
+    <div class="modal-card glass-card small-modal">
+      <button type="button" class="modal-close" data-close-modal="report-modal" aria-label="Close report dialog">&times;</button>
+      <h3 id="report-modal-title" class="serif-title modal-title">Submit Safety Report</h3>
+      <p id="report-target-label" class="muted-note"></p>
+      <form id="report-form" class="auth-form">
+        <div class="field">
+          <label for="report-reason">Reason</label>
+          <select id="report-reason" class="pill-input" required>
+            <option value="Harassment or abuse">Harassment or abuse</option>
+            <option value="Spam or scam">Spam or scam</option>
+            <option value="Impersonation">Impersonation</option>
+            <option value="Inappropriate content">Inappropriate content</option>
+            <option value="Other safety concern">Other safety concern</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="report-details">Details (optional)</label>
+          <textarea id="report-details" class="composer-textarea" rows="3" maxlength="500" placeholder="Add context for moderation review..."></textarea>
+        </div>
+        <div class="btn-row end">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="report-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Send Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (Delete Account / Destructive actions) -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-card glass-card small-modal">
+      <h3 id="confirm-modal-title" class="serif-title modal-title">Confirm Action</h3>
+      <p id="confirm-modal-message" class="muted-note"></p>
+      <div class="btn-row end">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-ghost btn-sm">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

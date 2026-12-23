@@ -1,0 +1,17 @@
+{
+  "name": "webdrop",
+  "version": "1.0.0",
+  "description": "WebDrop — Social web app with QR profile scan, international filters, encrypted chat, friends & partner requests, and deep crimson glassmorphism UI.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
